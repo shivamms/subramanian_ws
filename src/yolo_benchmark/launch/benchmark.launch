@@ -1,0 +1,24 @@
+<launch>
+  <arg name="backend" default="yolov8n.pt" />
+  <arg name="run_label" default="yolov8n_pt" />
+  <arg name="max_frames" default="200" />
+  <arg name="bag_path" default="/root/subramanian_ws/src/ultralytics_ros/rosbag/kitti_2011_09_26_drive_0106_synced.bag" />
+  <arg name="bag_rate" default="0.5" />
+  <arg name="bag_delay" default="15.0" />
+
+  <param name="use_sim_time" value="true" />
+
+  <!-- Benchmark node starts immediately; loads model -->
+  <node pkg="yolo_benchmark" type="benchmark_detector_node.py"
+        name="benchmark_detector" output="screen" required="true">
+    <param name="backend" value="$(arg backend)" />
+    <param name="run_label" value="$(arg run_label)" />
+    <param name="max_frames" value="$(arg max_frames)" />
+    <param name="input_topic" value="/kitti/camera_color_left/image_raw" />
+  </node>
+
+  <!-- Bag plays after a delay, looping forever; loop ensures we don't run out of frames -->
+  <node pkg="rosbag" type="play" name="bag_player"
+        args="--clock --loop --delay=$(arg bag_delay) --rate $(arg bag_rate) $(arg bag_path)"
+        output="screen" />
+</launch>

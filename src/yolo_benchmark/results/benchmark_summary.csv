@@ -1,0 +1,9 @@
+key,label,n_frames,median_lat,mean_lat,std_lat,p95_lat,mean_det,mean_conf,peak_rss,model_mb
+yolov8m_pt,"YOLOv8m
+(PyTorch)",100,3956.44,4173.81,880.18,5818.90,12.40,0.61,940.80,52.00
+yolov8n_onnx_fp32,"YOLOv8n
+(ONNX FP32)",100,971.41,1134.96,477.54,2089.53,11.45,0.56,782.30,12.26
+yolov8n_pt,"YOLOv8n
+(PyTorch)",100,1435.74,1617.51,623.55,3047.80,10.81,0.57,744.90,6.25
+yolov8s_pt,"YOLOv8s
+(PyTorch)",100,2174.81,2352.16,668.80,3855.76,13.16,0.58,810.90,21.50
